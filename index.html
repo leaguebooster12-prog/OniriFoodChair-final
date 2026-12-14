@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Onari Food Chain</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="#pocetna">Onari <span>Food Chain</span></a>
+  <button id="burger" aria-label="Meni" aria-expanded="false">☰</button>
+  <nav id="menu">
+   <a href="#pocetna" data-v="pocetna">Početna</a>
+   <a href="#ponude" data-v="ponude">Ponude</a>
+   <a href="#objavi" data-v="objavi">Objavi hranu</a>
+   <a href="#kako-radi" data-v="kako-radi">Kako radi</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section class="view" id="v-pocetna">
+  <div class="hero">
+   <h1>Ne bacaj hranu, podijeli je.</h1>
+   <p>Višak torte, peciva ili kuvanog jela može nekome puno značiti. Objavi ponudu ili rezerviši hranu u svom kraju.</p>
+   <a class="btn" href="#objavi">Objavi hranu</a><a class="btn ghost" href="#ponude">Pogledaj ponude</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sAvail">0</b><span>dostupnih ponuda</span></div>
+   <div class="stat"><b id="sTaken">0</b><span>rezervisanih ponuda</span></div>
+   <div class="stat"><b id="sAll">0</b><span>ukupno objava</span></div>
+  </div>
+  <h2>Najnovije ponude</h2>
+  <div class="list" id="latest"></div>
+ </section>
+
+ <section class="view" id="v-ponude">
+  <h2>Ponude</h2>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Pretraži po nazivu ili gradu" aria-label="Pretraga">
+   <select id="cat" aria-label="Kategorija"></select>
+   <select id="st" aria-label="Status"><option value="">Sve ponude</option><option value="free">Samo dostupne</option></select>
+  </div>
+  <div class="list" id="list"></div>
+ </section>
+
+ <section class="view" id="v-objavi">
+  <h2>Objavi hranu</h2>
+  <form id="form">
+   <label>Naziv hrane<input name="title" required maxlength="60" placeholder="npr. Čokoladna torta"></label>
+   <div class="row">
+    <label>Kategorija<select name="cat" id="catForm"></select></label>
+    <label>Količina<input name="qty" required maxlength="30" placeholder="npr. 8 komada"></label>
+   </div>
+   <div class="row">
+    <label>Lokacija preuzimanja<input name="place" required maxlength="60" placeholder="npr. Sarajevo, Ilidža"></label>
+    <label>Preuzeti do<input name="until" required maxlength="30" placeholder="npr. danas do 20:00"></label>
+   </div>
+   <label>Kontakt (telefon ili e-mail)<input name="contact" required maxlength="60"></label>
+   <label>Napomena (opcionalno)<textarea name="note" rows="2" maxlength="160" placeholder="Sastojci, alergeni, datum pripreme"></textarea></label>
+   <button class="btn" type="submit">Objavi ponudu</button>
+  </form>
+ </section>
+
+ <section class="view" id="v-kako-radi">
+  <h2>Kako radi</h2>
+  <div class="steps">
+   <div class="step"><b>1</b><h3>Objavi</h3><p>Opiši hranu koju želiš podijeliti, gdje se preuzima i do kada.</p></div>
+   <div class="step"><b>2</b><h3>Pronađi</h3><p>Pretraži ponude po gradu ili kategoriji i izaberi šta ti treba.</p></div>
+   <div class="step"><b>3</b><h3>Rezerviši</h3><p>Rezerviši ponudu, javi se objavljivaču i preuzmi hranu na dogovorenom mjestu.</p></div>
+  </div>
+ </section>
+</main>
+<footer>Onari Food Chain · studentski projekat</footer>
+
+<dialog id="dlg"><p id="dlgText"></p><input id="dlgIn" inputmode="numeric" aria-label="Kod"><div class="actions"><button class="btn" id="dlgOk">U redu</button><button class="btn alt" id="dlgNo">Otkaži</button></div></dialog>
+<script src="script.js"></script>
+</body>
+</html>
